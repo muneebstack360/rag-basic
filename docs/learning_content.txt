@@ -1,0 +1,24 @@
+Document Loader?
+A loader reads some external data and converts it into LangChain Document objects.
+- loaders aren't limited to files
+For example, 
+WebBaseLoader can load web pages, while there are loaders for databases, Git, Notion, cloud storage and various APIs
+
+
+
+Text Splitters?
+Imagine your PDF contains 100 pages.
+You don't usually want to send an entire 100-page document to an embedding model or retrieve the whole thing for every question.
+  100-page PDF -> Loader -> Documents -> Text Splitter -> Small chunks -> Embeddings
+
+Main types of Text Splitters?
+- RecursiveCharacterTextSplitter
+- CharacterTextSplitter
+- TokenTextSplitter
+- MarkdownHeaderTextSplitter
+- HTMLHeaderTextSplitter
+
+
+Embeddings?
+An embedding converts text into a list of numbers that represents its meaning.
+"How many vacation days do employees get?"  ------------->> [0.021, -0.482, 0.731, 0.115, ...]
