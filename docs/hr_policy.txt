@@ -1,0 +1,27 @@
+SUMMARY
+Policy HR-POL-014 governs remote and hybrid work arrangements, effective December 1, 2026. It applies to all full-time and part-time employees and is managed by the Human Resources Department.
+
+1. PURPOSE OF THE HYBRID AND REMOTE WORK POLICY
+The purpose of Policy HR-POL-014 is to establish clear operational guidelines and performance expectations for employees working remotely or on a hybrid schedule. This ensures business continuity, data security, and effective team collaboration across all locations.
+
+2. EMPLOYEE ELIGIBILITY FOR HYBRID AND REMOTE WORK
+- Hybrid Work Schedule: Employees in roles designated as "Hybrid" must work on-site at the primary office location at least three (3) days per week, specifically Tuesday through Thursday, unless given written approval by their department head.
+- Fully Remote Work Schedule: Fully remote work arrangements are strictly limited to positions explicitly designated as "Remote-Eligible" in the job offer or approved in writing by both Human Resources and senior leadership.
+- New Hire Probationary Period: Newly hired employees must complete a mandatory 90-day probationary period working 100% on-site before becoming eligible for a hybrid or remote schedule.
+
+3. WORKING HOURS, CORE HOURS, AND AVAILABILITY
+- Mandatory Core Hours: All remote and hybrid employees must be online, reachable, and actively working during core business hours from 10:00 AM to 4:00 PM local office time.
+- Communication Response Times: Employees must maintain an up-to-date digital calendar and respond to direct messages (Slack or Teams) and emails within two (2) hours during standard working hours. Employees must enable video cameras during scheduled team meetings when requested.
+- Time Tracking and Overtime: Non-exempt (hourly) employees must log their daily start times, meal breaks, and end times in the company timekeeping portal. Working overtime requires prior written approval from a direct supervisor.
+
+4. HOME WORKSPACE, EQUIPMENT, AND INTERNET STIPEND
+- Home Workspace Requirements: Remote workers must maintain a dedicated, quiet, and ergonomic workspace free from background noise and distractions during working hours.
+- Company-Provided Equipment: The company provides one standard laptop, charger, and approved peripherals. All hardware remains company property and must be returned to IT within three (3) business days of employment separation.
+- Internet and Utility Stipend: Employees must maintain a reliable high-speed internet connection (minimum 50 Mbps download). Eligible employees may claim a monthly home office stipend of up to $50 USD (or local currency equivalent) via the expense portal under the Expense Reimbursement Policy (HR-POL-008).
+
+5. DATA SECURITY AND CONFIDENTIALITY PROTOCOLS
+- VPN and Network Security: Employees must connect exclusively through the company-approved Virtual Private Network (VPN) when accessing internal servers, databases, or client files. Using public, unsecured Wi-Fi networks (such as cafes or airports) is strictly prohibited.
+- Device and Physical Security: Company laptops must not be shared with family members or unauthorized third parties. Employees must lock their screens whenever stepping away from the workstation and store physical confidential documents in locked cabinets.
+
+6. POLICY COMPLIANCE AND DISCIPLINARY ACTION
+Remote and hybrid work privileges depend on sustained productivity and compliance with Policy HR-POL-014. Violations—including missing core hours, delayed communication beyond two hours, or security breaches—will result in the immediate revocation of remote work privileges and may lead to formal disciplinary action, up to and including termination of employment.
