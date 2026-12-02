@@ -1,4 +1,4 @@
-from langchain_community.vectorstores import FAISS # FB AI similarity search
+from langchain_community.vectorstores import FAISS # Facebook AI similarity search
 from .embeddings import get_embedding_model
 from .config import VECTOR_STORE_PATH, TOP_K_RESULTS
 import os

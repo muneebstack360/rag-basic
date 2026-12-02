@@ -1,5 +1,5 @@
 
-from .agents import create_hr_agent
+from .agents import create_hadiths_agent
 from .document_loader import load_Documents
 from .llm import get_llm_model
 from .splitter import split_documents_into_chunks
@@ -31,7 +31,7 @@ def build_vector_store_for_document(file_path: str = DATA_FILE_PATH):
 	save_vector_store(vector_store)
 	return vector_store
 
-def build_hr_assistant(file_path: str = DATA_FILE_PATH):
+def build_hadiths_assistant(file_path: str = DATA_FILE_PATH):
 
 	check_api_keys()
 	vector_store = build_vector_store_for_document(file_path)
@@ -39,8 +39,8 @@ def build_hr_assistant(file_path: str = DATA_FILE_PATH):
 	search_tool = create_search_tool(retriever)
 
 	llm_model = get_llm_model()
-	hr_agent = create_hr_agent(llm_model, search_tool)
-	return hr_agent
+	hadiths_agent = create_hadiths_agent(llm_model, search_tool)
+	return hadiths_agent
 
 def ask(agent, question: str) -> str:
 	

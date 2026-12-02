@@ -1,9 +1,9 @@
-from hr_assistant.pipeline import build_hr_assistant, ask
+from hadiths_assistant.pipeline import build_hadiths_assistant, ask
 
 def main():
     
-    print("Building the HR policy assistant...")
-    agent = build_hr_assistant()
+    print("Building the Hadiths assistant...")
+    agent = build_hadiths_assistant()
     print("Assistant ready!\n")
 
     demo_questions = [

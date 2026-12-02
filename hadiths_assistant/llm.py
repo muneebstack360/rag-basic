@@ -1,5 +1,5 @@
 from langchain_groq import ChatGroq
-from .config import LLM_MODEL_NAME, JINA_API_KEY
+from .config import LLM_MODEL_NAME
 
 
 def get_llm_model():
