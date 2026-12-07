@@ -3,3 +3,4 @@
 __pycache__
 *.pyc
 hadith_faiss_index/
+.DS_Store
