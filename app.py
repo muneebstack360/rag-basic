@@ -9,11 +9,11 @@ st.caption("Ask me anything about the Islamic Hadiths.")
 
 
 @st.cache_resource(show_spinner="Setting up the assistant (only happens once)...")
-def get_agent():
+def get_assistant():
     return build_hadiths_assistant()
 
 
-agent = get_agent()
+assistant = get_assistant()
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
@@ -34,6 +34,6 @@ if question:
 
     with st.chat_message("assistant"):
         with st.spinner("Thinking..."):
-            answer = ask(agent, question)
+            answer = ask(assistant, question)
         st.markdown(answer)
     st.session_state.messages.append({"role": "assistant", "content": answer})

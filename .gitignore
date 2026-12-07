@@ -2,3 +2,4 @@
 .venv
 __pycache__
 *.pyc
+hadith_faiss_index/
