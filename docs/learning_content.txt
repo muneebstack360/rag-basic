@@ -1,3 +1,39 @@
+Poor Chunking ————> Lose Context
+Very Big or Small Chunks leads to poor answers
+
+Weak Embeddings ————> Miss Meaning
+Ineffective Retriever ————> Irrelevant Data
+
+Why not only LLM sufficient?
+it hallucinates
+it is not up to date
+we cannot train the LLM by the private data (fine tuning is better solution but it is expensive)
+LLM using rag can provide more relevant results have cost efficiency
+
+
+INGESTION PROCESS:
+Source Data -> Data Loading -> Data Splitting -> Chunks -> convert into Embeddings -> store into Vector DB
+
+RETRIEVAL/GENERATION PROCESS:
+User Query -> Query goes through Embedding Model -> Embedded Query selects relevant context from Vector DB -> Prompt (query + context) to LLM -> LLM generate answers -> Results Showed
+
+
+-------------------------------------------------------------------
+
+Phase 0 — Ingestion
+Source Data → Data Loading → Document Splitting → Chunks
+
+Phase 1 — Retrieval
+User Query → Query Embedding → Vector Search → Relevant Chunks
+
+Phase 2 — Augmentation
+User Query + Relevant Chunks → Augmented Prompt
+
+Phase 3 — Generation
+Augmented Prompt → LLM → Final Answer
+
+-------------------------------------------------------------------
+
 Document Loader?
 A loader reads some external data and converts it into LangChain Document objects.
 - loaders aren't limited to files
