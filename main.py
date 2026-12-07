@@ -1,22 +1,22 @@
-from hr_assistant.pipeline import build_hr_assistant, ask
+from hadiths_assistant.pipeline import build_hadiths_assistant, ask
 
 def main():
     
-    print("Building the HR policy assistant...")
-    agent = build_hr_assistant()
+    print("Building the Hadiths assistant...")
+    assistant = build_hadiths_assistant()
     print("Assistant ready!\n")
 
     demo_questions = [
-        "How many paid annual leave days do I get?",
-        "What is the notice period during probation?",
-        "Can I work from home every day?",
+        "What does this collection say about intention?",
+        "What is mentioned about kindness?",
+        "Which Hadiths in the loaded sources discuss prayer?",
     ]
 
     for question in demo_questions:
         print("=" * 60)
         print("QUESTION:", question)
         print("-" * 60)
-        answer = ask(agent, question)
+        answer = ask(assistant, question)
         print("ANSWER:", answer)
         print("=" * 60)
         print()
