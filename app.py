@@ -10,7 +10,7 @@ from hadiths_assistant.pipeline import ask, build_hadiths_assistant
 
 st.set_page_config(page_title="Hadiths Assistant", page_icon="🤖")
 st.title("🤖 Hadiths Assistant")
-st.caption("Ask me anything about the Islamic Hadiths.")
+st.caption("Ask me anything about the Islamic Hadiths (Sahih Muslim & Sahih Bukhari).")
 
 conversation_id = st.query_params.get("conversation_id")
 try:
