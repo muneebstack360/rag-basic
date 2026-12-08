@@ -154,11 +154,33 @@ embedding model or chunking settings, the pipeline detects the settings change
 and rebuilds the index. Rebuilding can use a significant amount of embedding
 API quota.
 
+## Persistent chat history
+
+Chat turns are saved in a local SQLite database named
+`hadith_chat_history.db` in the project root. The app associates each thread
+with a `conversation_id` in its URL. Refreshing the page, or restarting the app
+and reopening that same URL, loads the saved conversation. Use **Start new
+conversation** in the sidebar to create a separate thread; existing threads
+remain in the database and can be reopened using their saved URLs.
+
+Recent turns are passed to the RAG pipeline. For follow-up questions, the
+assistant first uses that conversation context to form a standalone retrieval
+query, then answers using the newly retrieved Hadith excerpts and recent chat
+messages.
+
+The database is local to this project and is ignored by Git. It is not
+encrypted, synchronized between machines, or protected by user accounts. On a
+deployed or shared app, do not treat a conversation URL as authentication:
+anyone who can access a thread URL may be able to view that conversation. Back
+up the SQLite file if you need to preserve chat history when moving or removing
+the project directory.
+
 ## Project layout
 
 ```text
 app.py                       Streamlit chat interface
 main.py                      Command-line demo
+hadith_chat_history.db       Local persistent conversation history
 requirements.txt             Python dependencies
 docs/                        Hadith JSON source files
 hadith_faiss_index/           Generated local FAISS index
@@ -188,6 +210,9 @@ hadiths_assistant/
 - **Answers are incomplete or not relevant:** The assistant can only answer
   from the retrieved excerpts. Check that the right collections are loaded and
   that their English text and references are accurate.
+- **A previous conversation does not appear:** Reopen the URL that contains
+  that conversation's `conversation_id`. Opening the app's base URL creates a
+  new thread.
 
 ## Current limitations
 

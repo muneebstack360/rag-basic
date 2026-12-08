@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from langchain_core.language_models import BaseChatModel
+from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
 from langchain_core.retrievers import BaseRetriever
 
 from .document_loader import find_json_files, load_Documents
@@ -22,6 +23,7 @@ from .config import (
 	CHUNK_SIZE,
 	DATA_FILE_PATH,
 	EMBEDDING_MODEL_NAME,
+	MAX_HISTORY_MESSAGES,
 	MAX_CHUNKS_PER_HADITH,
 	SYSTEM_PROMPT,
 	VECTOR_STORE_PATH,
@@ -33,7 +35,6 @@ from .config import (
 class HadithAssistant:
 	llm: BaseChatModel
 	retriever: BaseRetriever
-
 
 
 def _build_index_manifest(file_path: str) -> dict:
@@ -155,11 +156,42 @@ def build_hadiths_assistant(file_path: str = DATA_FILE_PATH) -> HadithAssistant:
 	return HadithAssistant(llm=get_llm_model(), retriever=retriever)
 
 
-def ask(assistant: HadithAssistant, question: str) -> str:
+def _make_standalone_query(
+	assistant: HadithAssistant,
+	question: str,
+	chat_history: list[BaseMessage],
+) -> str:
+	if not chat_history:
+		return question
+
+	response = assistant.llm.invoke(
+		[
+			SystemMessage(
+				content=(
+					"Rewrite the latest user question as a standalone search query. "
+					"Use the prior conversation only to resolve references such as "
+					'they, it, that narration, or "what about this one". Keep the '
+					"meaning unchanged. Return only the rewritten query; do not answer."
+				)
+			),
+			*chat_history[-MAX_HISTORY_MESSAGES:],
+			HumanMessage(content=question),
+		]
+	)
+	return response.text.strip() or question
+
+
+def ask(
+	assistant: HadithAssistant,
+	question: str,
+	chat_history: list[BaseMessage] | None = None,
+) -> str:
 	if not question.strip():
 		raise ValueError("Question must not be empty.")
 
-	matching_chunks = assistant.retriever.invoke(question)
+	recent_history = (chat_history or [])[-MAX_HISTORY_MESSAGES:]
+	search_query = _make_standalone_query(assistant, question, recent_history)
+	matching_chunks = assistant.retriever.invoke(search_query)
 	context_parts = []
 	chunks_per_hadith = {}
 	for chunk in matching_chunks:
@@ -181,10 +213,12 @@ def ask(assistant: HadithAssistant, question: str) -> str:
 	context = "\n\n---\n\n".join(context_parts)
 	response = assistant.llm.invoke(
 		[
-			("system", SYSTEM_PROMPT),
+			SystemMessage(content=SYSTEM_PROMPT),
+			*recent_history,
 			(
 				"human",
-				f"Question: {question}\n\nHadith excerpts:\n{context}",
+				f"Current question: {question}\n\n"
+				f"Retrieved Hadith excerpts:\n{context}",
 			),
 		]
 	)

@@ -4,6 +4,7 @@ python-dotenv
 langchain
 langchain-core 
 langchain-community
+SQLAlchemy[asyncio]
 
 # LLM providor
 langchain-groq

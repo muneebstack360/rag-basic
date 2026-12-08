@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -10,6 +11,9 @@ DATA_FILE_PATH = os.path.join("docs")
 
 # VECTOR_STORE_PATH = os.path.join("docs", "hadith_faiss_index")
 VECTOR_STORE_PATH = "hadith_faiss_index"
+CHAT_HISTORY_DB_PATH = (
+	Path(__file__).resolve().parent.parent / "hadith_chat_history.db"
+)
 
 
 LLM_MODEL_NAME = "openai/gpt-oss-120b"
@@ -23,6 +27,7 @@ CHUNK_OVERLAP = 50
 TOP_K_RESULTS = 6
 RETRIEVAL_FETCH_K = 30
 MAX_CHUNKS_PER_HADITH = 2
+MAX_HISTORY_MESSAGES = 12
 
 EMBEDDING_BATCH_SIZE = 32
 EMBEDDING_TOKEN_BUDGET_PER_MINUTE = 75_000
